@@ -18,7 +18,6 @@ export default function App() {
     const dot = cursorDotRef.current
     if (!dot) return
 
-    // Only enable custom cursor on non-touch devices
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
     if (isTouchDevice) {
       dot.style.display = 'none'
@@ -36,7 +35,6 @@ export default function App() {
 
     window.addEventListener('mousemove', moveCursor)
 
-    // Refresh ScrollTrigger after all content loads
     const timer = setTimeout(() => {
       ScrollTrigger.refresh()
     }, 500)
@@ -49,10 +47,8 @@ export default function App() {
 
   return (
     <div className="relative">
-      {/* Custom Cursor Dot */}
       <div ref={cursorDotRef} className="cursor-dot hidden md:block" />
 
-      {/* App Content */}
       <Navbar />
       <main>
         <Hero />

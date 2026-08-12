@@ -52,7 +52,6 @@ export default function About() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // ── Heading & Divider ──
       gsap.from(headingRef.current, {
         y: 50,
         opacity: 0,
@@ -74,7 +73,6 @@ export default function About() {
         },
       })
 
-      // ── Tagline – line reveal ──
       if (taglineRef.current) {
         gsap.from(taglineRef.current, {
           y: 60,
@@ -88,7 +86,6 @@ export default function About() {
         })
       }
 
-      // ── Badge ──
       if (badgeRef.current) {
         gsap.from(badgeRef.current, {
           y: 20,
@@ -103,7 +100,6 @@ export default function About() {
         })
       }
 
-      // ── Bio paragraph ──
       if (bioRef.current) {
         gsap.from(bioRef.current, {
           y: 30,
@@ -118,7 +114,6 @@ export default function About() {
         })
       }
 
-      // ── Checklist – whole row slides up ──
       if (checklistWrapperRef.current) {
         gsap.from(checklistWrapperRef.current.children, {
           y: 25,
@@ -133,7 +128,6 @@ export default function About() {
         })
       }
 
-      // ── Stats – counter + stagger ──
       if (statsWrapperRef.current) {
         gsap.from(statsWrapperRef.current, {
           y: 40,
@@ -161,7 +155,6 @@ export default function About() {
         })
       })
 
-      // ── Focus section divider ──
       if (focusDividerRef.current) {
         gsap.from(focusDividerRef.current, {
           scaleX: 0,
@@ -174,8 +167,7 @@ export default function About() {
         })
       }
 
-      // ── Focus items – icon + text staggered entrance ──
-      focusRefs.current.forEach((el, i) => {
+      focusRefs.current.forEach((el) => {
         if (!el) return
 
         const icon = el.querySelector('.focus-icon')
@@ -189,7 +181,6 @@ export default function About() {
           },
         })
 
-        // Icon pops in first
         tl.from(icon, {
           scale: 0,
           opacity: 0,
@@ -198,7 +189,6 @@ export default function About() {
           ease: 'back.out(1.7)',
         })
 
-        // Text slides in from the right
         tl.from(
           textBlock,
           {
@@ -210,7 +200,6 @@ export default function About() {
           '-=0.25'
         )
 
-        // Bottom accent line grows
         if (line) {
           tl.from(
             line,
@@ -234,11 +223,9 @@ export default function About() {
       ref={sectionRef}
       className="relative min-h-screen py-24 md:py-32 flex flex-col justify-center items-center overflow-hidden bg-[#0d0d0d]"
     >
-      {/* Subtle Ambient Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[650px] bg-amber-500/5 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 w-full relative z-10">
-        {/* ── Section Header ── */}
         <div className="text-center mb-20">
           <span
             className="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-[0.25em] uppercase bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-4"
@@ -259,7 +246,6 @@ export default function About() {
           />
         </div>
 
-        {/* ── Tagline ── */}
         <h3
           ref={taglineRef}
           className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-snug mb-6"
@@ -269,7 +255,6 @@ export default function About() {
           <span className="gradient-text">code</span>, precision, and passion.
         </h3>
 
-        {/* ── Role Badge ── */}
         <span
           ref={badgeRef}
           className="inline-block text-xs font-bold uppercase tracking-widest text-amber-400 mb-6"
@@ -278,7 +263,6 @@ export default function About() {
           Frontend Developer &amp; ICT Educator
         </span>
 
-        {/* ── Bio ── */}
         <p
           ref={bioRef}
           className="text-neutral-400 text-base md:text-lg leading-relaxed max-w-3xl mb-10"
@@ -291,7 +275,6 @@ export default function About() {
           students master core computer science and web development principles.
         </p>
 
-        {/* ── Checklist ── */}
         <div
           ref={checklistWrapperRef}
           className="flex flex-wrap gap-x-10 gap-y-4 mb-20"
@@ -312,7 +295,6 @@ export default function About() {
           ))}
         </div>
 
-        {/* ── Stats ── */}
         <div
           ref={statsWrapperRef}
           className="grid grid-cols-3 gap-6 md:gap-10 mb-24 py-10 border-t border-b border-neutral-800/60"
@@ -348,7 +330,6 @@ export default function About() {
           ))}
         </div>
 
-        {/* ── What I Do ── */}
         <div className="pt-4 pb-8">
           <div
             ref={focusDividerRef}
@@ -370,12 +351,10 @@ export default function About() {
                   ref={(el) => (focusRefs.current[i] = el)}
                   className="flex items-start gap-6 group py-6 px-5 md:px-8 rounded-2xl hover:bg-neutral-900/50 transition-all duration-400"
                 >
-                  {/* Icon */}
                   <div className="focus-icon w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0 mt-0.5 group-hover:bg-amber-500/20 group-hover:scale-110 transition-all duration-300">
                     <Icon size={24} />
                   </div>
 
-                  {/* Text Content */}
                   <div className="focus-text flex-1">
                     <div className="flex flex-wrap items-center gap-3 mb-3">
                       <h4
@@ -397,7 +376,6 @@ export default function About() {
                     >
                       {item.description}
                     </p>
-                    {/* Accent line */}
                     <div className="focus-line h-[2px] w-16 bg-gradient-to-r from-amber-500 to-amber-400/0 origin-left group-hover:w-24 transition-all duration-500" />
                   </div>
                 </div>

@@ -3,7 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Split text into individual characters wrapped in spans
 export function splitTextToChars(element) {
   if (!element) return []
   const text = element.textContent
@@ -19,7 +18,6 @@ export function splitTextToChars(element) {
   return chars
 }
 
-// Split text into words
 export function splitTextToWords(element) {
   if (!element) return []
   const text = element.textContent
@@ -43,7 +41,6 @@ export function splitTextToWords(element) {
   return words
 }
 
-// Animate chars with stagger
 export function animateChars(chars, options = {}) {
   const defaults = {
     y: 60,
@@ -66,7 +63,6 @@ export function animateChars(chars, options = {}) {
   })
 }
 
-// Fade up animation with scroll trigger
 export function fadeUpOnScroll(elements, trigger, options = {}) {
   const defaults = {
     y: 60,
@@ -91,7 +87,6 @@ export function fadeUpOnScroll(elements, trigger, options = {}) {
   })
 }
 
-// Counter animation
 export function animateCounter(element, endValue, options = {}) {
   const defaults = {
     duration: 2.5,
@@ -109,7 +104,6 @@ export function animateCounter(element, endValue, options = {}) {
   })
 }
 
-// Magnetic effect for elements
 export function addMagneticEffect(element, strength = 0.3) {
   if (!element) return
 
@@ -144,7 +138,6 @@ export function addMagneticEffect(element, strength = 0.3) {
   }
 }
 
-// Parallax effect
 export function createParallax(element, speed = 0.5) {
   return gsap.to(element, {
     y: () => speed * 100,

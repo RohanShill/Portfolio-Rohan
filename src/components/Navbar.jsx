@@ -22,7 +22,6 @@ export default function Navbar() {
   const mobileMenuRef = useRef(null)
 
   useEffect(() => {
-    // Animate navbar entrance
     const tl = gsap.timeline({ delay: 0.5 })
     tl.from(logoRef.current, {
       y: -30,
@@ -42,13 +41,11 @@ export default function Navbar() {
       '-=0.4'
     )
 
-    // Scroll listener for navbar background
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
     }
     window.addEventListener('scroll', handleScroll)
 
-    // Active section tracking
     const sections = navLinks.map((link) => link.href.substring(1))
     sections.forEach((id) => {
       ScrollTrigger.create({
@@ -114,7 +111,6 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
         <a
           ref={logoRef}
           href="#home"
@@ -128,7 +124,6 @@ export default function Navbar() {
           <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-warm-400 to-gold-400 group-hover:w-full transition-all duration-300" />
         </a>
 
-        {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link, i) => (
             <a
@@ -147,7 +142,6 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Mobile Toggle */}
         <button
           className="md:hidden text-white/80 hover:text-warm-400 transition-colors z-50"
           onClick={() => setIsOpen(!isOpen)}
@@ -157,7 +151,6 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <div
         ref={mobileMenuRef}
         className="fixed inset-0 bg-dark-900/98 backdrop-blur-2xl md:hidden flex flex-col items-center justify-center gap-8"

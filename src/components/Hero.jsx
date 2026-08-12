@@ -24,7 +24,6 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.8 })
 
-      // 1. Greeting
       tl.from(greetingRef.current, {
         y: 20,
         opacity: 0,
@@ -32,7 +31,6 @@ export default function Hero() {
         ease: 'power3.out',
       })
 
-      // 2. ROHAN & SHILL entrance
       tl.from(rohanRef.current, {
         y: 80,
         opacity: 0,
@@ -47,7 +45,6 @@ export default function Hero() {
         ease: 'power3.out',
       }, '-=0.7')
 
-      // 3. Subtitle fade up
       tl.from(
         subtitleRef.current,
         {
@@ -59,7 +56,6 @@ export default function Hero() {
         '-=0.4'
       )
 
-      // 4. Tagline
       tl.from(
         taglineRef.current,
         {
@@ -71,7 +67,6 @@ export default function Hero() {
         '-=0.4'
       )
 
-      // 5. CTA buttons
       tl.from(
         ctaRef.current.children,
         {
@@ -85,7 +80,6 @@ export default function Hero() {
         '-=0.3'
       )
 
-      // 6. Social links
       tl.from(
         socialRef.current.children,
         {
@@ -98,10 +92,6 @@ export default function Hero() {
         '-=0.3'
       )
 
-
-      // ================= SCROLL TRIGGER NAME SPLIT EFFECT =================
-      // As user scrolls down through the hero section:
-      // ROHAN moves to the right
       gsap.to(rohanRef.current, {
         x: '35%',
         ease: 'none',
@@ -113,7 +103,6 @@ export default function Hero() {
         },
       })
 
-      // SHILL moves to the left
       gsap.to(shillRef.current, {
         x: '-35%',
         ease: 'none',
@@ -125,7 +114,6 @@ export default function Hero() {
         },
       })
 
-      // Role text morphing
       const morphRole = () => {
         const el = roleRef.current
         if (!el) return
@@ -162,25 +150,16 @@ export default function Hero() {
     }
   }
 
-  const scrollToContact = () => {
-    const el = document.querySelector('#contact')
-    if (el) {
-      gsap.to(window, { scrollTo: { y: el, offsetY: 80 }, duration: 1.2, ease: 'power3.inOut' })
-    }
-  }
-
   return (
     <section
       id="home"
       ref={sectionRef}
       className="relative min-h-screen pt-24 pb-16 flex items-center justify-center overflow-hidden"
     >
-      {/* Floating Orbs */}
       <div className="orb orb-1" />
       <div className="orb orb-2" />
       <div className="orb orb-3" />
 
-      {/* Grid pattern overlay */}
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{
@@ -190,9 +169,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-6xl mx-auto w-full flex flex-col items-center justify-center">
-        {/* Greeting */}
         <p
           ref={greetingRef}
           className="text-warm-400/80 text-sm md:text-base font-medium tracking-[0.3em] uppercase mb-4 font-[Outfit] text-center"
@@ -200,9 +177,7 @@ export default function Hero() {
           Hello, I&apos;m
         </p>
 
-        {/* HERO SCROLL SPLIT NAME */}
         <div className="my-2 select-none overflow-hidden space-y-1 md:space-y-2 w-full flex flex-col items-center">
-          {/* ROHAN - moves right on scroll */}
           <div className="overflow-hidden w-full flex justify-center">
             <h1
               ref={rohanRef}
@@ -216,7 +191,6 @@ export default function Hero() {
             </h1>
           </div>
 
-          {/* SHILL - moves left on scroll */}
           <div className="overflow-hidden w-full flex justify-center">
             <h1
               ref={shillRef}
@@ -227,7 +201,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Role Morphing */}
         <div ref={subtitleRef} className="my-6 w-full flex justify-center">
           <div className="flex items-center justify-center gap-3 text-xl md:text-2xl lg:text-3xl font-[Outfit] font-light text-center">
             <span className="text-white/50">&lt;</span>
@@ -238,7 +211,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Tagline */}
         <p
           ref={taglineRef}
           className="text-white/50 text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed text-center"
@@ -250,7 +222,6 @@ export default function Hero() {
           of the future.
         </p>
 
-        {/* CTA Buttons & Social Links */}
         <div ref={ctaRef} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
           <button
             onClick={scrollToProjects}
@@ -287,8 +258,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-
     </section>
   )
 }

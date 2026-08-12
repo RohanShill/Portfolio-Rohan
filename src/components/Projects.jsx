@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ExternalLink,
   FolderGit2,
-  Sparkles,
 } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -75,7 +74,6 @@ export default function Projects() {
   useGSAP(() => {
     const total = projects.length
 
-    // Set initial state — only first slide visible
     slidesRef.current.forEach((slide, i) => {
       if (!slide) return
       if (i === 0) {
@@ -87,7 +85,6 @@ export default function Projects() {
       }
     })
 
-    // Main pinned scroll timeline
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: pinWrapRef.current,
@@ -96,11 +93,9 @@ export default function Projects() {
         pin: true,
         scrub: 1.5,
         onUpdate: (self) => {
-          // Update progress bar
           if (progressRef.current) {
             progressRef.current.style.width = `${self.progress * 100}%`
           }
-          // Update counter
           if (counterRef.current) {
             const idx = Math.min(Math.floor(self.progress * total), total - 1)
             counterRef.current.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
@@ -109,7 +104,6 @@ export default function Projects() {
       },
     })
 
-    // Transitions between each project
     for (let i = 0; i < total - 1; i++) {
       const cur = slidesRef.current[i]
       const next = slidesRef.current[i + 1]
@@ -118,7 +112,6 @@ export default function Projects() {
       const curItems = cur.querySelectorAll('[data-anim]')
       const nextItems = next.querySelectorAll('[data-anim]')
 
-      // Exit current slide items — staggered upward
       tl.to(curItems, {
         y: -30,
         autoAlpha: 0,
@@ -127,13 +120,10 @@ export default function Projects() {
         ease: 'power2.in',
       })
 
-      // Hide current slide
       tl.to(cur, { autoAlpha: 0, duration: 0.1 }, '<0.2')
 
-      // Show next slide
       tl.set(next, { autoAlpha: 1 })
 
-      // Enter next slide items — staggered from below
       tl.fromTo(
         nextItems,
         { y: 40, autoAlpha: 0 },
@@ -141,7 +131,6 @@ export default function Projects() {
         '<0.05'
       )
 
-      // Hold pause
       tl.to({}, { duration: 2.0 })
     }
   }, { scope: sectionRef })
@@ -152,21 +141,12 @@ export default function Projects() {
       ref={sectionRef}
       className="relative bg-[#07090e] overflow-hidden"
     >
-      {/* ── PIN WRAPPER: Full viewport ── */}
       <div
         ref={pinWrapRef}
         className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden"
       >
-        {/* Fixed Top Header */}
         <div className="absolute top-8 left-0 right-0 z-20 px-8 md:px-16">
           <div className="absolute left-1/2 top-0 flex -translate-x-1/2 flex-col items-center text-center">
-            <div
-              className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-amber-300 mb-1"
-              style={{ fontFamily: 'Inter, sans-serif' }}
-            >
-
-
-            </div>
             <h2
               className="w-full text-center text-3xl sm:text-4xl font-black text-white"
               style={{ fontFamily: 'Outfit, sans-serif' }}
@@ -193,20 +173,17 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Project Slides — stacked absolutely, one visible at a time */}
         {projects.map((project, i) => (
           <div
             key={project.title}
             ref={(el) => (slidesRef.current[i] = el)}
             className="absolute inset-0 flex items-center justify-center px-8 md:px-20 lg:px-32"
           >
-            {/* Background accent glow per project */}
             <div
               className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[160px] opacity-15"
               style={{ backgroundColor: project.accent }}
             />
 
-            {/* Giant watermark index */}
             <div
               className="pointer-events-none absolute right-12 md:right-24 top-1/2 -translate-y-1/2 text-[16rem] md:text-[22rem] font-black leading-none opacity-[0.03] select-none"
               style={{ color: project.accent, fontFamily: 'Outfit, sans-serif' }}
@@ -214,11 +191,8 @@ export default function Projects() {
               {project.index}
             </div>
 
-            {/* Content Grid */}
             <div className="relative z-10 w-full max-w-6xl grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              {/* LEFT: Main Text Content */}
               <div className="space-y-6">
-                {/* Category */}
                 <div data-anim>
                   <span
                     className="inline-block rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-wider"
@@ -233,7 +207,6 @@ export default function Projects() {
                   </span>
                 </div>
 
-                {/* Title */}
                 <h3
                   data-anim
                   className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1]"
@@ -242,7 +215,6 @@ export default function Projects() {
                   {project.title}
                 </h3>
 
-                {/* Description */}
                 <p
                   data-anim
                   className="text-white/60 text-sm sm:text-base leading-relaxed max-w-lg"
@@ -251,7 +223,6 @@ export default function Projects() {
                   {project.description}
                 </p>
 
-                {/* Tech Stack Tags */}
                 <div data-anim className="flex flex-wrap gap-2">
                   {project.tech.map((item) => (
                     <span
@@ -264,7 +235,6 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {/* Action Links */}
                 <div data-anim className="flex items-center gap-4 pt-2">
                   {project.githubUrl ? (
                     <a
@@ -313,9 +283,8 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* RIGHT: Highlights List */}
               <div className="space-y-5">
-                {project.highlights.map((item, idx) => (
+                {project.highlights.map((item) => (
                   <div
                     key={item}
                     data-anim
